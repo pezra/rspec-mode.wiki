@@ -25,4 +25,7 @@ portion of the command."
 (use-package rspec-mode
     :custom
     rspec-docker-wrapper-fn #'jjh/rspec--compose-default-wrapper)
+
+(add-to-list 'safe-local-variable-values
+             '(rspec-docker-command . "podman-compose exec"))
 #+END_SRC
