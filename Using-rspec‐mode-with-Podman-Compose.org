@@ -15,7 +15,7 @@ And your Emacs' init.el should include this snippet:
 
 #+BEGIN_SRC emacs-lisp
 (defun jjh/rspec--compose-default-wrapper (_compose compose-service command)
-    "Wrap a COMMAND for execution inside a podman-compose container environment."
+    "Wrap a COMMAND for execution inside a podman container in COMPOSE-SERVICE."
     (format "podman-compose -f %s exec %s sh -c \"%s\""
             rspec-docker-file-name compose-service command))
 
