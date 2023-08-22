@@ -1,0 +1,28 @@
+Here's a way to get ~podman-compose~ working well with ~rspec-mode~:
+
+The project root's ~.dir-locals.el~ should include this snippet:
+
+#+BEGIN_SRC emacs-lisp
+((nil . ((rspec-use-docker-when-possible . t)
+      (rspec-use-relative-path . t)
+      (rspec-docker-file-name . "./docker-compose.yml")
+      (rspec-docker-command . "podman-compose exec")
+      (rspec-docker-cwd . "/app/")
+      (rspec-docker-container . "rails-app")))
+#+END_SRC
+
+And your Emacs' init.el should include this snippet:
+
+#+BEGIN_SRC emacs-lisp
+(defun jjh/rspec--compose-default-wrapper (compose compose-service command)
+    "Function for wrapping a command for execution inside a compose
+environment. Podman requires that the compose.yml file is defined
+before the exec argument, so we have to hard-code the podman-compose
+portion of the command."
+    (format "podman-compose -f %s exec %s sh -c \"%s\""
+            rspec-docker-file-name compose-service command))
+
+(use-package rspec-mode
+    :custom
+    rspec-docker-wrapper-fn #'jjh/rspec--compose-default-wrapper)
+#+END_SRC
