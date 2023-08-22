@@ -14,11 +14,8 @@ The project root's ~.dir-locals.el~ should include this snippet:
 And your Emacs' init.el should include this snippet:
 
 #+BEGIN_SRC emacs-lisp
-(defun jjh/rspec--compose-default-wrapper (compose compose-service command)
-    "Function for wrapping a command for execution inside a compose
-environment. Podman requires that the compose.yml file is defined
-before the exec argument, so we have to hard-code the podman-compose
-portion of the command."
+(defun jjh/rspec--compose-default-wrapper (_compose compose-service command)
+    "Wrap a COMMAND for execution inside a podman-compose container environment."
     (format "podman-compose -f %s exec %s sh -c \"%s\""
             rspec-docker-file-name compose-service command))
 
